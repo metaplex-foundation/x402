@@ -321,12 +321,6 @@ const image = await openai.images.generate({
 });
 ```
 
-A chat or image request is priced before the model runs and paid first. An
-image request that omits `quality` is priced as `high`, about $0.21 for each
-`1024x1024` image against about $0.006 at `low`. The
-[API reference](https://www.metaplex.com/docs/agents/x402/api-reference)
-lists the request limits and the prices.
-
 ### Chat completions and image generation (Vercel AI SDK)
 
 Use the OpenAI-compatible provider's `chatModel(...)` and `imageModel(...)`
