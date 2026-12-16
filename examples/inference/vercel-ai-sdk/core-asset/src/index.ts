@@ -71,7 +71,7 @@ const textResult = await generateText({
 console.log('Text generation response:', textResult);
 
 const imageResult = await generateImage({
-  model: metaplex.imageModel('openai/gpt-image-1.5'),
+  model: metaplex.imageModel('openai/gpt-image-2'),
   prompt: 'A yellow square.',
   size: '1024x1024',
 });

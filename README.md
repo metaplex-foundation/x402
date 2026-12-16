@@ -314,9 +314,10 @@ the same way:
 
 ```ts
 const image = await openai.images.generate({
-  model: 'openai/gpt-image-1.5',
+  model: 'openai/gpt-image-2',
   prompt: 'A yellow square.',
   size: '1024x1024',
+  quality: 'low',
 });
 ```
 
@@ -344,7 +345,7 @@ const { text } = await generateText({
 });
 
 const { image } = await generateImage({
-  model: metaplex.imageModel('openai/gpt-image-1.5'),
+  model: metaplex.imageModel('openai/gpt-image-2'),
   prompt: 'A yellow square.',
   size: '1024x1024',
 });

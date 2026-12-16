@@ -102,9 +102,10 @@ const completion = await openai.chat.completions.create({
 console.log('Chat completion response:', completion);
 
 const image = await openai.images.generate({
-  model: 'openai/gpt-image-1.5',
+  model: 'openai/gpt-image-2',
   prompt: 'A yellow square.',
   size: '1024x1024',
+  quality: 'low',
 });
 
 console.log('Image generation response:', image);
