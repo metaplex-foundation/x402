@@ -531,6 +531,7 @@ imports used by downstream apps.
 ```sh
 pnpm install
 pnpm build
+pnpm check:node
 pnpm -r --if-present typecheck
 ```
 
