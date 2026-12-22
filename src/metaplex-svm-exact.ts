@@ -26,19 +26,22 @@ import {
 import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
 import { base64 } from '@metaplex-foundation/umi/serializers';
 import type {
+  Network,
   PaymentPayloadContext,
   PaymentPayloadResult,
   PaymentRequirements,
   SchemeNetworkClient,
 } from '@x402/core/types';
 import {
+  DEFAULT_ASSETS,
   DEFAULT_COMPUTE_UNIT_LIMIT,
   DEFAULT_COMPUTE_UNIT_PRICE_MICROLAMPORTS,
-  findDefaultAsset,
   MAX_MEMO_BYTES,
   MEMO_PROGRAM_ADDRESS,
   type ExactSvmPayloadV2,
+  type SvmDefaultAsset,
 } from '@x402/svm';
+import type { ExactSvmScheme } from '@x402/svm/exact/client';
 import { z } from 'zod';
 import {
   metaplexSvmSignerToUmiSigner,
@@ -80,11 +83,6 @@ export interface MetaplexSvmExactSchemeOptions {
 
 export class MetaplexSvmExactScheme implements SchemeNetworkClient {
   readonly scheme = 'exact';
-  /**
-   * A default `x402Client` pays only the assets a scheme names here, so
-   * without it every payment requirement is refused.
-   */
-  findDefaultAsset = findDefaultAsset;
   private readonly mintCache: MintMetadataCache = new Map();
   private readonly umi: Umi;
 
@@ -96,6 +94,21 @@ export class MetaplexSvmExactScheme implements SchemeNetworkClient {
       .use(mplToolbox())
       .use(mplCore())
       .use(signerIdentity(metaplexSvmSignerToUmiSigner(signer)));
+  }
+
+  /**
+   * The default assets this scheme can pay. A default `x402Client` pays only
+   * what its scheme names here, and this scheme builds SPL Token transfers
+   * only.
+   */
+  findDefaultAsset(
+    asset: string,
+    network: Network,
+  ): SvmDefaultAsset | undefined {
+    return DEFAULT_ASSETS[network]?.find(
+      (entry) =>
+        entry.asset === asset && entry.tokenProgram === SPL_TOKEN_PROGRAM_ID,
+    );
   }
 
   async createPaymentPayload(
@@ -235,6 +248,16 @@ export class MetaplexSvmExactScheme implements SchemeNetworkClient {
     };
   }
 }
+
+type AssertNever<T extends never> = T;
+/**
+ * Fails this build when the stock exact client gains a public member that
+ * `MetaplexSvmExactScheme` lacks. A default `x402Client` can depend on such a
+ * member, as it does on `findDefaultAsset`.
+ */
+type NoMissingStockClientMember = AssertNever<
+  Exclude<keyof ExactSvmScheme, keyof MetaplexSvmExactScheme>
+>;
 
 async function getCachedMintMetadata(
   umi: Umi,
