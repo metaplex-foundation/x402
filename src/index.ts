@@ -2,26 +2,26 @@ export {
   kitPartialTransactionSignerToUmiSigner,
   type KitPartialTransactionSignerToUmiSignerOptions,
   type MetaplexSvmSigner,
-} from './kit-umi-signer-adapter';
+} from './kit-umi-signer-adapter.js';
 export {
   MetaplexSvmExactScheme,
   type MetaplexSvmExactCoreExecuteOptions,
   type MetaplexSvmExactSchemeOptions,
-} from './metaplex-svm-exact';
-export { getModels } from './models';
+} from './metaplex-svm-exact.js';
+export { getModels } from './models.js';
 export type {
   GetModelsOptions,
   MetaplexX402Model,
   MetaplexX402ModelsResponse,
-} from './models';
-export { getPricing } from './pricing';
+} from './models.js';
+export { getPricing } from './pricing.js';
 export type {
   GetPricingOptions,
   MetaplexX402ChatModelPricing,
   MetaplexX402ImageModelPricing,
   MetaplexX402Pricing,
   MetaplexX402PricingResponse,
-} from './pricing';
+} from './pricing.js';
 
 export {
   approveMetaplexCoreExecuteDelegate,
@@ -29,20 +29,20 @@ export {
   createMetaplexCoreExecuteDelegateClientExtension,
   fetchMetaplexCoreExecuteDelegateStatus,
   revokeMetaplexCoreExecuteDelegate,
-} from './delegate/index';
+} from './delegate/index.js';
 
-export { wrapFetchWithMetaplexCoreExecuteDelegate } from './delegate/index';
+export { wrapFetchWithMetaplexCoreExecuteDelegate } from './delegate/index.js';
 
 export {
   InMemoryMetaplexCoreExecuteDelegateAuthTokenStore,
   LocalStorageMetaplexCoreExecuteDelegateAuthTokenStore,
-} from './delegate/index';
+} from './delegate/index.js';
 
 export {
   METAPLEX_API_BASE_URL,
   METAPLEX_X402_BASE_URL,
   METAPLEX_X402_RPC_URL,
-} from './constants';
+} from './constants.js';
 export {
   METAPLEX_CORE_EXECUTE_DELEGATE_ASSET_HEADER,
   METAPLEX_CORE_EXECUTE_DELEGATE_EXTENSION_KEY,
@@ -55,7 +55,7 @@ export {
   metaplexCoreExecuteDelegateStatusSchema,
   metaplexCoreExecuteDelegateTransactionBuildRequestSchema,
   metaplexCoreExecuteDelegateTransactionBuildResponseSchema,
-} from './delegate/index';
+} from './delegate/index.js';
 
 export type {
   AuthorizeMetaplexCoreExecuteDelegateOptions,
@@ -75,4 +75,4 @@ export type {
   MetaplexCoreExecuteDelegateTransactionBuildResponse,
   MetaplexCoreExecuteDelegateTransactionResult,
   WrapMetaplexCoreExecuteDelegateFetchOptions,
-} from './delegate/index';
+} from './delegate/index.js';

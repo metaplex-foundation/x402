@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { METAPLEX_API_BASE_URL } from './constants';
+import { METAPLEX_API_BASE_URL } from './constants.js';
 
 const metaplexX402ModelSchema = z.object({
   id: z.string(),

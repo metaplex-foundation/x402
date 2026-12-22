@@ -1,12 +1,12 @@
 import { publicKey, type PublicKeyInput } from '@metaplex-foundation/umi';
 import type { SolanaSigner } from '@x402/extensions/sign-in-with-x';
-import { METAPLEX_API_BASE_URL } from '../constants';
-import { authorizeMetaplexCoreExecuteDelegate } from './auth';
+import { METAPLEX_API_BASE_URL } from '../constants.js';
 import {
   getMetaplexCoreExecuteDelegateAuthTokenCacheKey,
   type MetaplexCoreExecuteDelegateAuthTokenStore,
-} from './auth-token-store';
-import { METAPLEX_CORE_EXECUTE_DELEGATE_ASSET_HEADER } from './constants';
+} from './auth-token-store.js';
+import { authorizeMetaplexCoreExecuteDelegate } from './auth.js';
+import { METAPLEX_CORE_EXECUTE_DELEGATE_ASSET_HEADER } from './constants.js';
 
 export interface WrapMetaplexCoreExecuteDelegateFetchOptions {
   signer: SolanaSigner;

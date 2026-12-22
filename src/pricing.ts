@@ -1,5 +1,8 @@
 import { z } from 'zod';
-import { METAPLEX_API_BASE_URL, METAPLEX_X402_PRICING_PATH } from './constants';
+import {
+  METAPLEX_API_BASE_URL,
+  METAPLEX_X402_PRICING_PATH,
+} from './constants.js';
 
 const metaplexX402ChatModelPricingSchema = z.object({
   unit: z.literal('usd_per_1m_tokens'),

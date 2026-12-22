@@ -6,17 +6,17 @@ import type {
 import { encodePaymentRequiredHeader } from '@x402/core/http';
 import type { PaymentRequired } from '@x402/core/types';
 import type { SolanaSigner } from '@x402/extensions/sign-in-with-x';
-import { authorizeMetaplexCoreExecuteDelegate } from './auth';
 import {
   getMetaplexCoreExecuteDelegateAuthTokenCacheKey,
   type MetaplexCoreExecuteDelegateAuthTokenStore,
-} from './auth-token-store';
+} from './auth-token-store.js';
+import { authorizeMetaplexCoreExecuteDelegate } from './auth.js';
 import {
   METAPLEX_CORE_EXECUTE_DELEGATE_ASSET_HEADER,
   METAPLEX_CORE_EXECUTE_DELEGATE_EXTENSION_KEY,
   METAPLEX_CORE_EXECUTE_DELEGATE_PAYMENT_REQUIRED_HEADER,
-} from './constants';
-import { metaplexCoreExecuteDelegateClientDeclarationSchema } from './declaration';
+} from './constants.js';
+import { metaplexCoreExecuteDelegateClientDeclarationSchema } from './declaration.js';
 
 export interface MetaplexCoreExecuteDelegateClientEvent {
   type:
