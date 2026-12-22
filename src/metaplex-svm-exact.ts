@@ -26,6 +26,7 @@ import {
 import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
 import { base64 } from '@metaplex-foundation/umi/serializers';
 import type {
+  DefaultAsset,
   Network,
   PaymentPayloadContext,
   PaymentPayloadResult,
@@ -39,7 +40,6 @@ import {
   MAX_MEMO_BYTES,
   MEMO_PROGRAM_ADDRESS,
   type ExactSvmPayloadV2,
-  type SvmDefaultAsset,
 } from '@x402/svm';
 import type { ExactSvmScheme } from '@x402/svm/exact/client';
 import { z } from 'zod';
@@ -101,10 +101,12 @@ export class MetaplexSvmExactScheme implements SchemeNetworkClient {
    * what its scheme names here, and this scheme builds SPL Token transfers
    * only.
    */
-  findDefaultAsset(
-    asset: string,
-    network: Network,
-  ): SvmDefaultAsset | undefined {
+  findDefaultAsset(asset: string, network: Network): DefaultAsset | undefined {
+    // A 402 names the network, so a name like `constructor` must not reach
+    // an inherited property.
+    if (!Object.hasOwn(DEFAULT_ASSETS, network)) {
+      return undefined;
+    }
     return DEFAULT_ASSETS[network]?.find(
       (entry) =>
         entry.asset === asset && entry.tokenProgram === SPL_TOKEN_PROGRAM_ID,
