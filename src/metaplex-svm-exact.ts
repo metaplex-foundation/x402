@@ -34,6 +34,7 @@ import type {
 import {
   DEFAULT_COMPUTE_UNIT_LIMIT,
   DEFAULT_COMPUTE_UNIT_PRICE_MICROLAMPORTS,
+  findDefaultAsset,
   MAX_MEMO_BYTES,
   MEMO_PROGRAM_ADDRESS,
   type ExactSvmPayloadV2,
@@ -79,6 +80,11 @@ export interface MetaplexSvmExactSchemeOptions {
 
 export class MetaplexSvmExactScheme implements SchemeNetworkClient {
   readonly scheme = 'exact';
+  /**
+   * A default `x402Client` pays only the assets a scheme names here, so
+   * without it every payment requirement is refused.
+   */
+  findDefaultAsset = findDefaultAsset;
   private readonly mintCache: MintMetadataCache = new Map();
   private readonly umi: Umi;
 
