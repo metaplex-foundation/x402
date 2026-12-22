@@ -63,7 +63,7 @@
   },
   "peerDependencies": {
     "@metaplex-foundation/umi": "^1.4.1",
-    "@solana/kit": ">=5.1.0",
+    "@solana/kit": ">=8.0.0",
     "zod": "^4.3.5"
   },
   "dependencies": {
