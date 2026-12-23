@@ -149,6 +149,19 @@ under the hood; the SDK's public API names retain that protocol terminology.
 The payment source is always a classic SPL Token associated token account;
 Token-2022 payment mints are not currently supported.
 
+### Spend limits
+
+By default `x402Client` pays at most 1 USD per request. It refuses a request
+priced above that before it builds a payment, and the error names
+`spendControls.maxAmountPerPayment`. To pay more per request, raise the cap:
+
+```ts
+paymentClient.setSpendControls({ maxAmountPerPayment: '$5' });
+```
+
+The cap applies to payments that the client builds. The server builds a
+delegated Agent payment, so the cap does not apply to it.
+
 ### Pay with a standard wallet
 
 Use `ExactSvmScheme` from `@x402/svm`, as shown in the [Quickstart](#quickstart).
