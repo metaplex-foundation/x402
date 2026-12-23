@@ -52,7 +52,7 @@ Zero to a paid chat completion with a standard Solana wallet.
 
 ### 1. Install
 
-Requires Node.js 20.18+ and ESM.
+Requires Node.js `^20.19.0 || >=22.12.0`, ESM, `@solana/kit@>=8.0.0`, and `@metaplex-foundation/umi@^1.6.0`.
 
 ```sh
 pnpm add @metaplex-foundation/x402 \
