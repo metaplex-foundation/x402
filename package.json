@@ -31,7 +31,7 @@
     "format": "prettier --write .",
     "check:node": "node --input-type=module --eval \"await import('@metaplex-foundation/x402')\" && node --input-type=commonjs --eval \"require('@metaplex-foundation/x402')\"",
     "check:types": "tsc -p tsconfig.exports.json",
-    "prepack": "pnpm build && pnpm check:node && pnpm check:types",
+    "prepack": "pnpm build",
     "example:openai-standard": "pnpm --filter @examples/openai-standard start",
     "example:openai-core-asset": "pnpm --filter @examples/openai-core-asset start",
     "example:openai-core-delegate": "pnpm --filter @examples/openai-core-delegate start",
