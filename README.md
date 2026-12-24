@@ -52,7 +52,7 @@ Zero to a paid chat completion with a standard Solana wallet.
 
 ### 1. Install
 
-Requires Node.js 20.18+ and ESM.
+Requires Node.js `^20.19.0 || >=22.12.0`, ESM, `@solana/kit@>=8.0.0`, and `@metaplex-foundation/umi@^1.6.0`.
 
 ```sh
 pnpm add @metaplex-foundation/x402 \
@@ -148,6 +148,19 @@ under the hood; the SDK's public API names retain that protocol terminology.
 
 The payment source is always a classic SPL Token associated token account;
 Token-2022 payment mints are not currently supported.
+
+### Spend limits
+
+By default `x402Client` pays at most 1 USD per request. It refuses a request
+priced above that before it builds a payment, and the error names
+`spendControls.maxAmountPerPayment`. To pay more per request, raise the cap:
+
+```ts
+paymentClient.setSpendControls({ maxAmountPerPayment: '$5' });
+```
+
+The cap applies to payments that the client builds. The server builds a
+delegated Agent payment, so the cap does not apply to it.
 
 ### Pay with a standard wallet
 

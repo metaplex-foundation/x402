@@ -26,18 +26,22 @@ import {
 import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
 import { base64 } from '@metaplex-foundation/umi/serializers';
 import type {
+  DefaultAsset,
+  Network,
   PaymentPayloadContext,
   PaymentPayloadResult,
   PaymentRequirements,
   SchemeNetworkClient,
 } from '@x402/core/types';
 import {
+  DEFAULT_ASSETS,
   DEFAULT_COMPUTE_UNIT_LIMIT,
   DEFAULT_COMPUTE_UNIT_PRICE_MICROLAMPORTS,
   MAX_MEMO_BYTES,
   MEMO_PROGRAM_ADDRESS,
   type ExactSvmPayloadV2,
 } from '@x402/svm';
+import type { ExactSvmScheme } from '@x402/svm/exact/client';
 import { z } from 'zod';
 import {
   metaplexSvmSignerToUmiSigner,
@@ -90,6 +94,23 @@ export class MetaplexSvmExactScheme implements SchemeNetworkClient {
       .use(mplToolbox())
       .use(mplCore())
       .use(signerIdentity(metaplexSvmSignerToUmiSigner(signer)));
+  }
+
+  /**
+   * The default assets this scheme can pay. A default `x402Client` pays only
+   * what its scheme names here, and this scheme builds SPL Token transfers
+   * only.
+   */
+  findDefaultAsset(asset: string, network: Network): DefaultAsset | undefined {
+    // A 402 names the network, so a name like `constructor` must not reach
+    // an inherited property.
+    if (!Object.hasOwn(DEFAULT_ASSETS, network)) {
+      return undefined;
+    }
+    return DEFAULT_ASSETS[network]?.find(
+      (entry) =>
+        entry.asset === asset && entry.tokenProgram === SPL_TOKEN_PROGRAM_ID,
+    );
   }
 
   async createPaymentPayload(
@@ -229,6 +250,16 @@ export class MetaplexSvmExactScheme implements SchemeNetworkClient {
     };
   }
 }
+
+type AssertNever<T extends never> = T;
+/**
+ * Fails this build when the stock exact client gains a public member that
+ * `MetaplexSvmExactScheme` lacks. A default `x402Client` can depend on such a
+ * member, as it does on `findDefaultAsset`.
+ */
+type NoMissingStockClientMember = AssertNever<
+  Exclude<keyof ExactSvmScheme, keyof MetaplexSvmExactScheme>
+>;
 
 async function getCachedMintMetadata(
   umi: Umi,
