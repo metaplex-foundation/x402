@@ -1,6 +1,6 @@
 import { deepEqual } from '@x402/core/utils';
 import { z } from 'zod';
-import { METAPLEX_CORE_EXECUTE_DELEGATE_ASSET_HEADER } from './constants.js';
+import { METAPLEX_CORE_EXECUTE_DELEGATE_ASSET_HEADER } from './constants';
 
 export interface MetaplexCoreExecuteDelegateAuthMethod {
   type: 'sign-in-with-x';

@@ -6,12 +6,12 @@ import {
   type SolanaSigner,
 } from '@x402/extensions/sign-in-with-x';
 import { z } from 'zod';
-import { METAPLEX_API_BASE_URL } from '../constants.js';
+import { METAPLEX_API_BASE_URL } from '../constants';
 import {
   getMetaplexCoreExecuteDelegateAuthTokenCacheKey,
   type MetaplexCoreExecuteDelegateAuthTokenStore,
-} from './auth-token-store.js';
-import { DELEGATE_AUTH_PATH } from './constants.js';
+} from './auth-token-store';
+import { DELEGATE_AUTH_PATH } from './constants';
 
 export interface AuthorizeMetaplexCoreExecuteDelegateOptions {
   signer: SolanaSigner;

@@ -3,29 +3,29 @@ export {
   metaplexCoreExecuteDelegateAuthTokenResponseSchema,
   type AuthorizeMetaplexCoreExecuteDelegateOptions,
   type MetaplexCoreExecuteDelegateAuthTokenResponse,
-} from './auth.js';
+} from './auth';
 export {
   createMetaplexCoreExecuteDelegateClientExtension,
   type CreateMetaplexCoreExecuteDelegateClientExtensionOptions,
   type MetaplexCoreExecuteDelegateClientEvent,
-} from './extension.js';
+} from './extension';
 
 export {
   wrapFetchWithMetaplexCoreExecuteDelegate,
   type WrapMetaplexCoreExecuteDelegateFetchOptions,
-} from './fetch.js';
+} from './fetch';
 
 export {
   InMemoryMetaplexCoreExecuteDelegateAuthTokenStore,
   LocalStorageMetaplexCoreExecuteDelegateAuthTokenStore,
   type MetaplexCoreExecuteDelegateAuthTokenStore,
-} from './auth-token-store.js';
+} from './auth-token-store';
 
 export {
   METAPLEX_CORE_EXECUTE_DELEGATE_ASSET_HEADER,
   METAPLEX_CORE_EXECUTE_DELEGATE_EXTENSION_KEY,
   METAPLEX_CORE_EXECUTE_DELEGATE_PAYMENT_REQUIRED_HEADER,
-} from './constants.js';
+} from './constants';
 export {
   approveMetaplexCoreExecuteDelegate,
   fetchMetaplexCoreExecuteDelegateStatus,
@@ -35,19 +35,19 @@ export {
   metaplexCoreExecuteDelegateTransactionBuildRequestSchema,
   metaplexCoreExecuteDelegateTransactionBuildResponseSchema,
   revokeMetaplexCoreExecuteDelegate,
-} from './delegation.js';
+} from './delegation';
 
 export {
   METAPLEX_CORE_EXECUTE_DELEGATE_SCHEMA,
   metaplexCoreExecuteDelegateClientDeclarationSchema,
-} from './declaration.js';
+} from './declaration';
 export type {
   MetaplexCoreExecuteDelegateAssetRequirement,
   MetaplexCoreExecuteDelegateAuthMethod,
   MetaplexCoreExecuteDelegateExtension,
   MetaplexCoreExecuteDelegateInfo,
   MetaplexCoreExecuteDelegateSchema,
-} from './declaration.js';
+} from './declaration';
 export type {
   MetaplexCoreExecuteDelegateStatus,
   MetaplexCoreExecuteDelegateStatusQuery,
@@ -55,4 +55,4 @@ export type {
   MetaplexCoreExecuteDelegateTransactionBuildRequest,
   MetaplexCoreExecuteDelegateTransactionBuildResponse,
   MetaplexCoreExecuteDelegateTransactionResult,
-} from './delegation.js';
+} from './delegation';

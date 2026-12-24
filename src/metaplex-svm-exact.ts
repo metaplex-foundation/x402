@@ -46,7 +46,7 @@ import { z } from 'zod';
 import {
   metaplexSvmSignerToUmiSigner,
   type MetaplexSvmSigner,
-} from './kit-umi-signer-adapter.js';
+} from './kit-umi-signer-adapter';
 
 const DEFAULT_COMMITMENT: Commitment = 'confirmed';
 

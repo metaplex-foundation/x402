@@ -11,16 +11,16 @@ import {
 import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
 import { base58, base64 } from '@metaplex-foundation/umi/serializers';
 import { z } from 'zod';
-import { METAPLEX_API_BASE_URL } from '../constants.js';
+import { METAPLEX_API_BASE_URL } from '../constants';
 import {
   metaplexSvmSignerToUmiSigner,
   type MetaplexSvmSigner,
-} from '../kit-umi-signer-adapter.js';
+} from '../kit-umi-signer-adapter';
 import {
   DELEGATE_APPROVE_PATH,
   DELEGATE_REVOKE_PATH,
   DELEGATE_STATUS_PATH,
-} from './constants.js';
+} from './constants';
 
 interface DelegateClientOptions {
   baseUrl?: string | undefined;
