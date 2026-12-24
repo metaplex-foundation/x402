@@ -549,14 +549,15 @@ pnpm -r --if-present typecheck
 
 ### Publishing
 
-The repository root is currently the npm package root. After updating the
-version:
+GitHub Actions publishes the package. The repository root is the npm package
+root.
 
-```sh
-pnpm build
-pnpm pack --dry-run
-pnpm publish --access public
-```
+1. Run the **Publish JS Client** workflow on `main` and choose the version
+   bump. It builds and checks the package, publishes it to npm and opens a
+   release pull request that carries the new version.
+2. Merge the release pull request. That tags the commit and creates the
+   GitHub release. Merge it before the next release, because the next bump
+   starts from the version on `main`.
 
 ### Contributing
 
