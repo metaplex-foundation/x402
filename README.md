@@ -532,6 +532,7 @@ an approval transaction the first time they run.
 
 ```txt
 src/       Package source and public entry point
+test/      Consumer files that type-check the built package
 examples/  Executable pnpm workspaces grouped by service, client, and payment mode
 dist/      Generated JavaScript and declaration output
 ```
@@ -545,6 +546,7 @@ imports used by downstream apps.
 pnpm install
 pnpm build
 pnpm check:node
+pnpm check:types
 pnpm -r --if-present typecheck
 ```
 
