@@ -1,0 +1,56 @@
+name: Publish JS Client
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump
+        required: true
+        default: patch
+        type: choice
+        options: [patch, minor, major, prerelease, prepatch, preminor, premajor]
+      tag:
+        description: NPM tag (and preid for pre-releases)
+        required: true
+        type: string
+        default: latest
+      create_release:
+        description: Open the release pull request
+        required: true
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  # One JS publish at a time: each bumps the version and opens a release PR.
+  group: publish-js-client
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Main
+    uses: ./.github/workflows/main.yml
+    permissions:
+      contents: read
+
+  publish:
+    name: JS client
+    needs: test
+    uses: metaplex-foundation/actions/.github/workflows/publish-js-client.yml@7d2a3fbe7f371e20dd284753fd393f4784aa5df5 # pending actions#45
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    with:
+      bump: ${{ inputs.bump }}
+      tag: ${{ inputs.tag }}
+      create_release: ${{ inputs.create_release }}
+      # The package is the repository root.
+      client_dir: .
+      # A release build restores nothing that an earlier run saved.
+      cache: false
+      # npm does not check the branch a publish comes from. Its trusted
+      # publisher names this environment, and only main may deploy to it, so
+      # a copy of this workflow on another branch cannot publish.
+      environment: npm
