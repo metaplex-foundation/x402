@@ -557,6 +557,7 @@ version:
 
 ```sh
 pnpm build
+pnpm check:node
 pnpm pack --dry-run
 pnpm publish --access public
 ```

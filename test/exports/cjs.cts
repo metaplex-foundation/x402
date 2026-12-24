@@ -1,6 +1,7 @@
 // Type-checked with `moduleResolution: node16`, so the package resolves through
 // the `require` condition to dist/types/index.d.ts.
 import {
+  createMetaplexCoreExecuteDelegateClientExtension,
   getModels,
   METAPLEX_X402_BASE_URL,
   MetaplexSvmExactScheme,
@@ -16,6 +17,7 @@ type Checked =
   | MetaplexSvmSigner // from umi and kit
   | MetaplexX402Model // from zod
   | ReturnType<MetaplexSvmExactScheme['findDefaultAsset']> // from @x402/core
+  | ReturnType<typeof createMetaplexCoreExecuteDelegateClientExtension> // from @x402/core/client
   | AuthorizeMetaplexCoreExecuteDelegateOptions['signer']; // from @x402/extensions
 
 // Fails to compile if one of these types resolved to `any`: the whole union is
