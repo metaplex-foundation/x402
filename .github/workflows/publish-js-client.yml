@@ -14,11 +14,6 @@ on:
         required: true
         type: string
         default: latest
-      create_release:
-        description: Open the release pull request
-        required: true
-        type: boolean
-        default: true
 
 permissions: {}
 
@@ -37,7 +32,7 @@ jobs:
   publish:
     name: JS client
     needs: test
-    uses: metaplex-foundation/actions/.github/workflows/publish-js-client.yml@7d2a3fbe7f371e20dd284753fd393f4784aa5df5 # pending actions#45
+    uses: metaplex-foundation/actions/.github/workflows/publish-js-client.yml@057c5e37d0582ec7770e86a90f6aec4bc40cecc9 # pending actions#45
     permissions:
       contents: write
       pull-requests: write
@@ -45,7 +40,6 @@ jobs:
     with:
       bump: ${{ inputs.bump }}
       tag: ${{ inputs.tag }}
-      create_release: ${{ inputs.create_release }}
       # The package is the repository root.
       client_dir: .
       # A release build restores nothing that an earlier run saved.

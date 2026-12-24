@@ -17,7 +17,7 @@ jobs:
       github.event.pull_request.merged == true
       && startsWith(github.event.pull_request.head.ref, 'release/js-client-')
       && github.event.pull_request.head.repo.full_name == github.repository
-    uses: metaplex-foundation/actions/.github/workflows/release-js-client.yml@7d2a3fbe7f371e20dd284753fd393f4784aa5df5 # pending actions#45
+    uses: metaplex-foundation/actions/.github/workflows/release-js-client.yml@057c5e37d0582ec7770e86a90f6aec4bc40cecc9 # pending actions#45
     permissions:
       contents: write
     with:
