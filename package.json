@@ -29,7 +29,7 @@
     "clean": "rm -rf dist",
     "build": "pnpm clean && tsc -p tsconfig.json && rollup -c",
     "format": "prettier --write .",
-    "check:node": "node --input-type=module --eval \"await import('@metaplex-foundation/x402')\"",
+    "check:node": "node --input-type=module --eval \"await import('@metaplex-foundation/x402')\" && node --input-type=commonjs --eval \"require('@metaplex-foundation/x402')\"",
     "prepack": "pnpm build && pnpm check:node",
     "example:openai-standard": "pnpm --filter @examples/openai-standard start",
     "example:openai-core-asset": "pnpm --filter @examples/openai-core-asset start",
