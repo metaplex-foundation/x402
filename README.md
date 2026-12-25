@@ -52,7 +52,7 @@ Zero to a paid chat completion with a standard Solana wallet.
 
 ### 1. Install
 
-Requires Node.js `^20.19.0 || >=22.12.0`, ESM, `@solana/kit@>=8.0.0`, and `@metaplex-foundation/umi@^1.6.0`.
+Requires Node.js `^20.19.0 || >=22.12.0`, `@solana/kit@>=8.0.0`, and `@metaplex-foundation/umi@^1.6.0`.
 
 ```sh
 pnpm add @metaplex-foundation/x402 \
@@ -532,6 +532,7 @@ an approval transaction the first time they run.
 
 ```txt
 src/       Package source and public entry point
+test/      Consumer files that type-check the built package
 examples/  Executable pnpm workspaces grouped by service, client, and payment mode
 dist/      Generated JavaScript and declaration output
 ```
@@ -544,6 +545,8 @@ imports used by downstream apps.
 ```sh
 pnpm install
 pnpm build
+pnpm check:node
+pnpm check:types
 pnpm -r --if-present typecheck
 ```
 
@@ -554,6 +557,7 @@ version:
 
 ```sh
 pnpm build
+pnpm check:node
 pnpm pack --dry-run
 pnpm publish --access public
 ```
