@@ -1,0 +1,21 @@
+{
+  // Type-checks test/exports/*.mts and *.cts as a consumer would: with
+  // node16 resolution, @metaplex-foundation/x402 resolves through
+  // package.json `exports` (index.d.mts for import, index.d.ts for require).
+  //
+  // skipLibCheck is on because umi 1.6.0 ships declarations with type errors.
+  // It also hides an import that does not resolve inside our own declarations,
+  // so the test files look for the `any` that such an import leaves. They do
+  // not use an `IsAny` conditional type, because TypeScript 6 lets an
+  // unresolved type through it.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "node16",
+    "moduleResolution": "node16",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["test/exports"]
+}
