@@ -558,9 +558,10 @@ root.
 1. Run the **Publish JS Client** workflow on `main` and choose the version
    bump. It builds and checks the package, publishes it to npm and opens a
    release pull request that carries the new version.
-2. Merge the release pull request. That tags the commit and creates the
-   GitHub release. Merge it before the next release, because the next bump
-   starts from the version on `main`.
+2. Merge the release pull request before any other pull request. That tags
+   its merge commit and creates the GitHub release, so a change merged in
+   between would be tagged as part of a release that npm does not have. The
+   next bump also starts from the version on `main`.
 
 ### Contributing
 
