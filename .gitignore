@@ -6,3 +6,5 @@ dist/
 .env
 .env.*
 !.env.example
+# Toolchain pins for CI, not secrets.
+!.github/.env
