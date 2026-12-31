@@ -1,6 +1,6 @@
 {
   "name": "@metaplex-foundation/x402",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "A TypeScript client for Metaplex x402 integrations.",
   "main": "dist/cjs/index.cjs",
   "module": "dist/esm/index.mjs",
